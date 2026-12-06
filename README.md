@@ -1,65 +1,30 @@
-# Hareshkumar Jadav - GitHub Pages Website
+# Hareshkumar Jadav — Academic Website
 
-This is a static academic website that can be hosted directly on GitHub Pages.
+This repository contains the static website at <https://hareshkumar11.github.io/>. It runs on GitHub Pages and needs no build step or backend. The two browser games use plain HTML, CSS, and JavaScript.
 
-## Files
-- `index.html` - homepage
-- `publications.html` - publications page
-- `achievements.html` - awards and achievements
-- `workshops.html` - workshops and conferences
-- `style.css` - styling
-- `assets/profile.jpg` - profile photo extracted from the CV
-- `assets/CV.pdf` - CV file
+## Pages and games
 
-## Fastest way to publish on GitHub Pages
+- `index.html` — homepage and AAAI 2027 research update
+- `publications.html` — publications and accepted work
+- `achievements.html` — awards and achievements
+- `workshops.html` — conferences
+- `games.html` — game catalogue
+- `nine-box.html` and `nine-box.js` — 9 Box Puzzle
+- `triangle.html` and `triangle.js` — Avoid the Triangle
+- `games.css` — shared styles for the games
+- `style.css` and `theme.js` — site styling and persistent theme toggle
+- `assets/` — profile image and CV files
 
-### Option 1: Personal site
-Use this if you want the site URL to be:
-`https://YOUR-USERNAME.github.io/`
+## Publish
 
-1. Log in to GitHub.
-2. Create a **new public repository** named exactly:
-   `YOUR-USERNAME.github.io`
-3. Upload all files from this folder into that repository.
-4. Wait 1-3 minutes.
-5. Open:
-   `https://YOUR-USERNAME.github.io/`
+The site is configured as a GitHub Pages personal site. To publish changes, commit them to the `main` branch. If Pages needs to be configured, open **Settings → Pages**, select **Deploy from a branch**, and choose `main` with the `/(root)` folder.
 
-### Option 2: Project site
-Use this if you want the site URL to be something like:
-`https://YOUR-USERNAME.github.io/haresh-website/`
+## Preview locally
 
-1. Create a new public repository, for example `haresh-website`.
-2. Upload all files from this folder into that repository.
-3. Open the repository on GitHub.
-4. Go to **Settings > Pages**.
-5. Under **Build and deployment**, choose:
-   - **Source:** Deploy from a branch
-   - **Branch:** `main`
-   - **Folder:** `/root`
-6. Click **Save**.
-7. Wait 1-3 minutes.
-8. GitHub will show the website link.
-
-## How to preview on your computer
-You do **not** need to run any backend.
-
-### Easiest preview
-Just open `index.html` in your browser.
-
-### Better preview with a local server
-If you have Python installed:
+Open `index.html` directly, or run a local static server from this directory:
 
 ```bash
-cd haresh_github_site
 python3 -m http.server 8000
 ```
 
-Then open:
-`http://localhost:8000`
-
-## What you may want to edit later
-- Replace the LinkedIn link if needed.
-- Add GitHub, Google Scholar, ResearchGate, or personal links.
-- Update the biography text.
-- Add more pages such as Teaching, Talks, or Projects.
+Then open <http://localhost:8000/>.
