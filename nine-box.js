@@ -6,6 +6,7 @@ const values = Array(9).fill('');
 let selected = '';
 let drag = null;
 let suppressClick = false;
+let started = false;
 
 function selectDigit(value) {
   selected = value;
@@ -14,47 +15,39 @@ function selectDigit(value) {
 
 function refresh() {
   boxes.forEach((box, i) => {
-    box.value = values[i];
+    box.textContent = values[i];
+    const position = 'Row ' + (Number(box.dataset.y) + 1) + ', column ' + (Number(box.dataset.x) + 1);
+    box.setAttribute('aria-label', position + (values[i] ? ', number ' + values[i] + '. Tap to remove.' : ', empty'));
     box.classList.remove('conflict', 'correct');
     box.removeAttribute('aria-invalid');
   });
   const count = values.filter(Boolean).length;
   document.querySelector('#counter').textContent = count + ' / 9 filled';
   check.disabled = count !== 9;
-  for (const digit of digits) digit.classList.toggle('used', values.includes(digit.dataset.digit));
+  for (const digit of digits) {
+    const used = values.includes(digit.dataset.digit);
+    digit.classList.toggle('used', used);
+    digit.disabled = !started || used;
+  }
   feedback.textContent = '';
 }
 
 function place(index, value) {
-  // Moving an existing digit exchanges the two boxes, keeping all digits unique.
-  const previous = value ? values.indexOf(value) : -1;
-  if (previous >= 0 && previous !== index) values[previous] = values[index];
+  if (!started) return;
+  const previous = values.indexOf(value);
+  if (previous >= 0 && previous !== index) values[previous] = '';
   values[index] = value;
   selectDigit('');
   refresh();
 }
 
 boxes.forEach((box, i) => {
-  box.addEventListener('pointerdown', event => {
-    // Placing a selected digit by touch should leave the soft keyboard closed.
-    if (selected && event.pointerType === 'touch') event.preventDefault();
-  });
-  box.addEventListener('focus', () => box.select());
   box.addEventListener('click', () => {
+    if (!started) return;
     if (selected) place(i, selected);
-    box.select();
-  });
-  box.addEventListener('input', () => {
-    const digit = box.value.match(/[1-9]/g)?.at(-1);
-    if (digit || !box.value) place(i, digit || '');
-    else box.value = values[i];
-    box.select();
-  });
-  box.addEventListener('keydown', event => {
-    if (/^[1-9]$/.test(event.key) && !event.metaKey && !event.ctrlKey) {
-      event.preventDefault();
-      place(i, event.key);
-      box.select();
+    else if (values[i]) {
+      values[i] = '';
+      refresh();
     }
   });
 });
@@ -68,33 +61,33 @@ function endDrag() {
 for (const digit of digits) {
   digit.addEventListener('click', () => {
     if (suppressClick) { suppressClick = false; return; }
-    selectDigit(selected === digit.dataset.digit ? '' : digit.dataset.digit);
+    if (started && !digit.disabled) selectDigit(selected === digit.dataset.digit ? '' : digit.dataset.digit);
   });
-  digit.addEventListener('pointerdown', e => {
-    if (!e.isPrimary || e.button !== 0) return;
+  digit.addEventListener('pointerdown', event => {
+    if (!started || digit.disabled || !event.isPrimary || event.button !== 0) return;
     suppressClick = false;
-    drag = { id:e.pointerId, x:e.clientX, y:e.clientY, value:digit.dataset.digit };
-    digit.setPointerCapture(e.pointerId);
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, value: digit.dataset.digit, pointerType: event.pointerType };
+    digit.setPointerCapture(event.pointerId);
   });
-  digit.addEventListener('pointermove', e => {
-    if (drag?.id !== e.pointerId) return;
-    if (!drag.ghost && Math.hypot(e.clientX - drag.x,e.clientY - drag.y) < 6) return;
+  digit.addEventListener('pointermove', event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    if (!drag.ghost && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 6) return;
     if (!drag.ghost) {
       drag.ghost = document.createElement('span');
-      drag.ghost.className = 'dragging-digit';
+      drag.ghost.className = 'dragging-digit' + (drag.pointerType === 'touch' ? ' touch-preview' : '');
       drag.ghost.textContent = drag.value;
       document.body.append(drag.ghost);
     }
-    drag.ghost.style.left = e.clientX + 'px';
-    drag.ghost.style.top = e.clientY + 'px';
-    const target = document.elementFromPoint(e.clientX, e.clientY);
+    drag.ghost.style.left = event.clientX + 'px';
+    drag.ghost.style.top = event.clientY + 'px';
+    const target = document.elementFromPoint(event.clientX, event.clientY);
     boxes.forEach(box => box.classList.toggle('drag-over', box === target));
   });
-  digit.addEventListener('pointerup', e => {
-    if (drag?.id !== e.pointerId) return;
+  digit.addEventListener('pointerup', event => {
+    if (!drag || drag.id !== event.pointerId) return;
     if (drag.ghost) {
-      const target = document.elementFromPoint(e.clientX,e.clientY);
-      if (boxes.includes(target)) place(Number(target.dataset.box),drag.value);
+      const target = document.elementFromPoint(event.clientX, event.clientY);
+      if (boxes.includes(target)) place(Number(target.dataset.box), drag.value);
       suppressClick = true;
     }
     endDrag();
@@ -104,34 +97,35 @@ for (const digit of digits) {
 }
 
 check.addEventListener('click', () => {
+  if (!started || values.some(value => !value)) return;
   const errors = [];
   for (let n = 1; n < 9; n++) {
     const a = boxes[values.indexOf(String(n))];
     const b = boxes[values.indexOf(String(n + 1))];
     const dx = Math.abs(a.dataset.x - b.dataset.x);
     const dy = Math.abs(a.dataset.y - b.dataset.y);
-    if (Math.max(dx,dy) !== 1) continue;
-    for (const box of [a,b]) {
+    if (Math.max(dx, dy) !== 1) continue;
+    for (const box of [a, b]) {
       box.classList.add('conflict');
-      box.setAttribute('aria-invalid','true');
+      box.setAttribute('aria-invalid', 'true');
     }
     errors.push(n + ' and ' + (n + 1) + (dx && dy ? ' share a corner' : ' share a side'));
   }
   if (errors.length) feedback.textContent = 'Try again. ' + errors.join('. ') + '.';
   else {
     boxes.forEach(box => box.classList.add('correct'));
-    feedback.textContent = 'Puzzle solved! All eight consecutive pairs are separated.';
+    feedback.textContent = 'Puzzle solved! No consecutive numbers touch.';
   }
 });
 
-document.querySelector('#start').addEventListener('click', event => {
+document.querySelector('#start').addEventListener('click', () => {
+  started = true;
+  document.querySelector('#instructions').hidden = true;
+  document.querySelector('.play-card').hidden = false;
   document.body.classList.remove('intro');
-  event.target.hidden = true;
-  for (const item of [...boxes,...digits]) item.disabled = false;
+  boxes.forEach(box => box.disabled = false);
   document.querySelector('#puzzle-actions').hidden = false;
-  document.querySelector('#help').hidden = false;
-  document.querySelector('.play-card').scrollIntoView({block:'nearest'});
-  digits[0].focus({preventScroll:true});
+  refresh();
 });
 document.querySelector('#reset').addEventListener('click', () => {
   values.fill('');

@@ -10,6 +10,7 @@ const edgeKey = (a,b) => [a,b].sort().join('');
 let turn = 'red';
 let selected = null;
 let finished = false;
+let started = false;
 
 function select(value) {
   selected = value;
@@ -26,7 +27,7 @@ function updateTurn(text, colour) {
 }
 
 function claim(key) {
-  if (finished) return;
+  if (!started || finished) return;
   select(null);
   if (edges.has(key)) {
     feedback.textContent = key + ' already belongs to ' + nameOf(edges.get(key)) + '. Choose another edge.';
@@ -64,7 +65,7 @@ function claim(key) {
 }
 
 board.addEventListener('click', e => {
-  if (finished) return;
+  if (!started || finished) return;
   const target = e.target.closest('[data-edge],[data-node]');
   if (!target) return;
   if (target.dataset.edge) { claim(target.dataset.edge); return; }
@@ -95,4 +96,10 @@ document.querySelector('#reset').addEventListener('click', () => {
   document.querySelector('#counter').textContent = '0 / 15 edges';
   feedback.textContent = '';
   updateTurn('Red’s turn','red');
+});
+
+document.querySelector('#start').addEventListener('click', () => {
+  started = true;
+  document.querySelector('#instructions').hidden = true;
+  document.querySelector('.play-card').hidden = false;
 });

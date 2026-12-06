@@ -68,3 +68,37 @@ button:disabled{opacity:.5}
 @media(max-width:740px){.game-layout{grid-template-columns:1fr}.intro .guide{grid-row:1}.game-main{margin-top:22px}.game-header .masthead__inner{min-height:56px}.guide{margin-bottom:6px}.board-heading,.turn-row,.tray,.actions,.feedback:not(:empty){padding:12px 14px}.boxes{width:min(96%,325px)}.guide li{margin-bottom:9px}.examples{padding:9px 0}.subtitle{margin-bottom:18px}.graph{max-width:380px}}
 @media(max-width:520px){.cards{grid-template-columns:1fr}.digit{width:calc((100% - 24px)/5);min-height:44px}.game-header .masthead__inner{gap:12px}.game-header .theme-toggle{width:40px;height:40px}.game-main{width:92%}.board-heading h2{font-size:1.3rem}}
 .play-card{scroll-margin-top:72px}
+
+/* Game selection and the full-width game screens. */
+.game-list{display:grid;gap:12px;margin-top:22px}
+.game-list a{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 20px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+.game-list a strong{font-size:1.15rem}
+.game-list a span{font-family:var(--sans);font-size:.9rem;color:var(--muted);white-space:nowrap}
+.game-main h1{margin-bottom:24px}
+.game-layout{display:block;max-width:850px;margin-inline:auto}
+.guide{max-width:680px;margin:0 auto;padding:22px 0}
+.guide ol{margin:20px 0 26px}
+.board-area{padding:clamp(26px,5vw,50px) 12px}
+.puzzle-page .boxes{width:min(96%,460px);gap:7px}
+.puzzle-page .cell{cursor:pointer;touch-action:manipulation}
+.puzzle-page .cell:disabled{opacity:1}
+.tray #digits{justify-content:center}
+.digit:disabled.used{opacity:.45;cursor:default}
+.dragging-digit{transform:translate(-50%,calc(-100% - 38px));min-width:48px;text-align:center;box-shadow:0 5px 14px #10243e44}
+.graph-area{padding:15px 10px}
+.triangle-page .graph{width:min(100%,520px);max-width:none}
+.last-move{padding:0 22px 12px;margin:0;color:var(--muted);font-size:.94rem}
+@media(max-width:740px){
+ .game-main h1{margin-bottom:18px}
+ .puzzle-page .boxes{width:min(100%,420px);gap:5px}
+ .triangle-page .graph{width:100%}
+ .graph-area{padding:10px 5px}
+ .last-move{padding:0 14px 12px}
+}
+
+/* Keep titles, instructions and boards aligned in the same column. */
+.game-main h1{max-width:850px;margin-left:auto;margin-right:auto}
+.guide{max-width:none}
+.card-info .player-count{color:var(--muted);font-family:var(--sans);font-size:.95rem;margin:6px 0 0}
+.dragging-digit{transform:translate(-50%,-50%)}
+.dragging-digit.touch-preview{transform:translate(-50%,calc(-100% - 38px))}

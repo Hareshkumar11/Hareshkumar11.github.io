@@ -4,8 +4,8 @@ This repository contains the static website at <https://hareshkumar11.github.io/
 
 ## Pages and games
 
-- `index.html` — homepage and AAAI 2027 research update
-- `publications.html` — publications and accepted work
+- `index.html` — homepage
+- `publications.html` — publications
 - `achievements.html` — awards and achievements
 - `workshops.html` — conferences
 - `games.html` — game catalogue
