@@ -123,7 +123,6 @@ document.querySelector('#reset').addEventListener('click', () => {
   values.fill('');
   selectDigit('');
   refresh();
-  feedback.textContent = 'New puzzle. All boxes are empty.';
 });
 
 const clockLabel = document.querySelector('#elapsed');
