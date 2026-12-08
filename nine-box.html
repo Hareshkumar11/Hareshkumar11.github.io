@@ -1,20 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>9 Box Puzzle | Hareshkumar Jadav</title>
-  <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="games.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>9 Box Puzzle · Neon Arcade</title>
+  <link rel="stylesheet" href="games.css">
 </head>
-<body class="game-page puzzle-page intro"><header class="game-header"><div class="masthead__inner"><a class="home-link" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v11h5v-7h4v7h5V10"/></svg> Return to website</a><a href="games.html" class="all-games">All games</a></div></header><main class="game-main"><h1>9 Box Puzzle</h1><div class="game-layout"><section class="play-card" hidden><div class="board-heading"><h2>Puzzle board</h2><span id="counter">0 / 9 filled</span></div><div class="paper board-area"><div class="boxes"><button type="button" style="grid-area:1/2" class="cell" aria-label="Row 1, column 2" data-box="0" data-x="1" data-y="0" disabled></button><button type="button" style="grid-area:1/3" class="cell" aria-label="Row 1, column 3" data-box="1" data-x="2" data-y="0" disabled></button><button type="button" style="grid-area:2/1" class="cell" aria-label="Row 2, column 1" data-box="2" data-x="0" data-y="1" disabled></button><button type="button" style="grid-area:2/2" class="cell" aria-label="Row 2, column 2" data-box="3" data-x="1" data-y="1" disabled></button><button type="button" style="grid-area:2/3" class="cell" aria-label="Row 2, column 3" data-box="4" data-x="2" data-y="1" disabled></button><button type="button" style="grid-area:2/4" class="cell" aria-label="Row 2, column 4" data-box="5" data-x="3" data-y="1" disabled></button><button type="button" style="grid-area:2/5" class="cell" aria-label="Row 2, column 5" data-box="6" data-x="4" data-y="1" disabled></button><button type="button" style="grid-area:3/2" class="cell" aria-label="Row 3, column 2" data-box="7" data-x="1" data-y="2" disabled></button><button type="button" style="grid-area:3/3" class="cell" aria-label="Row 3, column 3" data-box="8" data-x="2" data-y="2" disabled></button></div></div><div class="tray"><h3>Number bank</h3><div id="digits"><button class="digit" data-digit="1" aria-pressed="false" disabled>1</button><button class="digit" data-digit="2" aria-pressed="false" disabled>2</button><button class="digit" data-digit="3" aria-pressed="false" disabled>3</button><button class="digit" data-digit="4" aria-pressed="false" disabled>4</button><button class="digit" data-digit="5" aria-pressed="false" disabled>5</button><button class="digit" data-digit="6" aria-pressed="false" disabled>6</button><button class="digit" data-digit="7" aria-pressed="false" disabled>7</button><button class="digit" data-digit="8" aria-pressed="false" disabled>8</button><button class="digit" data-digit="9" aria-pressed="false" disabled>9</button></div></div><div class="actions" id="puzzle-actions" hidden><button class="primary" id="check" disabled>Check answer</button><button class="secondary" id="reset">Restart</button></div><div class="feedback" role="status" id="feedback"></div></section><aside class="guide" id="instructions">
-<h2>How to play</h2>
-<ol>
+<body class="nine-box">
+<header class="topbar">
+  <div class="wrap"><a href="games.html">Games</a><button type="button" id="rules-button" class="secondary" aria-controls="rules" aria-expanded="false">Rules</button></div>
+</header>
+<main class="play wrap">
+  <div class="title"><h1>9 Box Puzzle</h1><p class="player-count">1 player</p></div>
+  <section id="rules" class="rules" aria-label="Game rules" hidden><ol>
 <li>Place each number from <strong>1 to 9</strong> in a box.</li>
 <li>Consecutive numbers, such as 4 and 5, must not touch at a <strong>side or corner</strong>.</li>
 <li>Tap a number and then a box, or drag the number onto a box. Tap a filled box to remove its number.</li>
 <li>Fill all the boxes, then select <strong>Check answer</strong>.</li>
-</ol>
-<button id="start" class="primary">Start puzzle</button>
-</aside></div></main><script src="nine-box.js"></script></body></html>
+</ol></section>
+  <div class="grid">
+    <div class="metrics"><strong id="counter">0 / 9 filled</strong><span>Time <b id="elapsed">0:00</b></span></div>
+    <div class="board" aria-label="Puzzle board"><div class="boxes"><button type="button" style="grid-area:1/2" class="cell" aria-label="Row 1, column 2" data-box="0" data-x="1" data-y="0"></button><button type="button" style="grid-area:1/3" class="cell" aria-label="Row 1, column 3" data-box="1" data-x="2" data-y="0"></button><button type="button" style="grid-area:2/1" class="cell" aria-label="Row 2, column 1" data-box="2" data-x="0" data-y="1"></button><button type="button" style="grid-area:2/2" class="cell" aria-label="Row 2, column 2" data-box="3" data-x="1" data-y="1"></button><button type="button" style="grid-area:2/3" class="cell" aria-label="Row 2, column 3" data-box="4" data-x="2" data-y="1"></button><button type="button" style="grid-area:2/4" class="cell" aria-label="Row 2, column 4" data-box="5" data-x="3" data-y="1"></button><button type="button" style="grid-area:2/5" class="cell" aria-label="Row 2, column 5" data-box="6" data-x="4" data-y="1"></button><button type="button" style="grid-area:3/2" class="cell" aria-label="Row 3, column 2" data-box="7" data-x="1" data-y="2"></button><button type="button" style="grid-area:3/3" class="cell" aria-label="Row 3, column 3" data-box="8" data-x="2" data-y="2"></button></div></div>
+    <div class="tray"><h2>Number bank</h2><div id="digits"><button class="digit" data-digit="1" aria-pressed="false" disabled>1</button><button class="digit" data-digit="2" aria-pressed="false" disabled>2</button><button class="digit" data-digit="3" aria-pressed="false" disabled>3</button><button class="digit" data-digit="4" aria-pressed="false" disabled>4</button><button class="digit" data-digit="5" aria-pressed="false" disabled>5</button><button class="digit" data-digit="6" aria-pressed="false" disabled>6</button><button class="digit" data-digit="7" aria-pressed="false" disabled>7</button><button class="digit" data-digit="8" aria-pressed="false" disabled>8</button><button class="digit" data-digit="9" aria-pressed="false" disabled>9</button></div></div>
+    <div class="actions"><button class="primary" id="check" disabled>Check answer</button><button class="secondary" id="reset">Restart</button></div>
+    
+    <div class="results">
+      <div class="feedback" id="feedback" role="status"></div>
+      
+    </div>
+  </div>
+</main>
+<script src="nine-box.js"></script>
+</body>
+
+</html>

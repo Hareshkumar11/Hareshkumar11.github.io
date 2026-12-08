@@ -6,7 +6,7 @@ const values = Array(9).fill('');
 let selected = '';
 let drag = null;
 let suppressClick = false;
-let started = false;
+
 
 function selectDigit(value) {
   selected = value;
@@ -27,13 +27,13 @@ function refresh() {
   for (const digit of digits) {
     const used = values.includes(digit.dataset.digit);
     digit.classList.toggle('used', used);
-    digit.disabled = !started || used;
+    digit.disabled = used;
   }
   feedback.textContent = '';
 }
 
 function place(index, value) {
-  if (!started) return;
+  startClock();
   const previous = values.indexOf(value);
   if (previous >= 0 && previous !== index) values[previous] = '';
   values[index] = value;
@@ -43,7 +43,6 @@ function place(index, value) {
 
 boxes.forEach((box, i) => {
   box.addEventListener('click', () => {
-    if (!started) return;
     if (selected) place(i, selected);
     else if (values[i]) {
       values[i] = '';
@@ -61,10 +60,10 @@ function endDrag() {
 for (const digit of digits) {
   digit.addEventListener('click', () => {
     if (suppressClick) { suppressClick = false; return; }
-    if (started && !digit.disabled) selectDigit(selected === digit.dataset.digit ? '' : digit.dataset.digit);
+    if (!digit.disabled) selectDigit(selected === digit.dataset.digit ? '' : digit.dataset.digit);
   });
   digit.addEventListener('pointerdown', event => {
-    if (!started || digit.disabled || !event.isPrimary || event.button !== 0) return;
+    if (digit.disabled || !event.isPrimary || event.button !== 0) return;
     suppressClick = false;
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY, value: digit.dataset.digit, pointerType: event.pointerType };
     digit.setPointerCapture(event.pointerId);
@@ -97,7 +96,7 @@ for (const digit of digits) {
 }
 
 check.addEventListener('click', () => {
-  if (!started || values.some(value => !value)) return;
+  if (values.some(value => !value)) return;
   const errors = [];
   for (let n = 1; n < 9; n++) {
     const a = boxes[values.indexOf(String(n))];
@@ -114,22 +113,42 @@ check.addEventListener('click', () => {
   if (errors.length) feedback.textContent = 'Try again. ' + errors.join('. ') + '.';
   else {
     boxes.forEach(box => box.classList.add('correct'));
+    clearInterval(interval);
     feedback.textContent = 'Puzzle solved! No consecutive numbers touch.';
   }
 });
 
-document.querySelector('#start').addEventListener('click', () => {
-  started = true;
-  document.querySelector('#instructions').hidden = true;
-  document.querySelector('.play-card').hidden = false;
-  document.body.classList.remove('intro');
-  boxes.forEach(box => box.disabled = false);
-  document.querySelector('#puzzle-actions').hidden = false;
-  refresh();
-});
 document.querySelector('#reset').addEventListener('click', () => {
+  resetClock();
   values.fill('');
   selectDigit('');
   refresh();
   feedback.textContent = 'New puzzle. All boxes are empty.';
+});
+
+const clockLabel = document.querySelector('#elapsed');
+let startTime = 0;
+let interval;
+function tick() {
+  const seconds = Math.floor((Date.now() - startTime) / 1000);
+  clockLabel.textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+}
+function startClock() {
+  if (startTime) return;
+  startTime = Date.now();
+  interval = setInterval(tick, 250);
+}
+function resetClock() {
+  clearInterval(interval);
+  startTime = 0;
+  clockLabel.textContent = '0:00';
+}
+
+refresh();
+
+const rules = document.querySelector('#rules');
+const rulesButton = document.querySelector('#rules-button');
+rulesButton.addEventListener('click', () => {
+  rules.hidden = !rules.hidden;
+  rulesButton.setAttribute('aria-expanded', String(!rules.hidden));
 });

@@ -10,7 +10,7 @@ const edgeKey = (a,b) => [a,b].sort().join('');
 let turn = 'red';
 let selected = null;
 let finished = false;
-let started = false;
+
 
 function select(value) {
   selected = value;
@@ -27,7 +27,7 @@ function updateTurn(text, colour) {
 }
 
 function claim(key) {
-  if (!started || finished) return;
+  if (finished) return;
   select(null);
   if (edges.has(key)) {
     feedback.textContent = key + ' already belongs to ' + nameOf(edges.get(key)) + '. Choose another edge.';
@@ -42,6 +42,7 @@ function claim(key) {
   feedback.textContent = '';
   if (thirds.length) {
     finished = true;
+    recordWin(opposite(turn));
     const triangles = [];
     for (const c of thirds) {
       const points = [a,b,c].map(letter => {
@@ -65,7 +66,7 @@ function claim(key) {
 }
 
 board.addEventListener('click', e => {
-  if (!started || finished) return;
+  if (finished) return;
   const target = e.target.closest('[data-edge],[data-node]');
   if (!target) return;
   if (target.dataset.edge) { claim(target.dataset.edge); return; }
@@ -98,8 +99,17 @@ document.querySelector('#reset').addEventListener('click', () => {
   updateTurn('Red’s turn','red');
 });
 
-document.querySelector('#start').addEventListener('click', () => {
-  started = true;
-  document.querySelector('#instructions').hidden = true;
-  document.querySelector('.play-card').hidden = false;
+
+const scores = {red: 0, blue: 0};
+function recordWin(colour) {
+  scores[colour] += 1;
+  document.querySelector('#red-score').textContent = scores.red;
+  document.querySelector('#blue-score').textContent = scores.blue;
+}
+
+const rules = document.querySelector('#rules');
+const rulesButton = document.querySelector('#rules-button');
+rulesButton.addEventListener('click', () => {
+  rules.hidden = !rules.hidden;
+  rulesButton.setAttribute('aria-expanded', String(!rules.hidden));
 });
