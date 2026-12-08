@@ -25,6 +25,7 @@ h2 { line-height: 1.2 }
 .game-link:hover { border-color: var(--accent) }
 .game-link h2 { font-size: clamp(1.1rem,3vw,1.45rem) }
 .game-link p { color: var(--muted); margin-top: 5px }
+.game-link .credit { font-size: .82rem; margin-top: 4px }
 .caption { padding: 15px 19px }
 .illustration { display: grid; place-items: center; padding: 10px; min-width: 0; background: var(--board) }
 .illustration .boxes { width: min(95%,175px); gap: 4px }
