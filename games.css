@@ -25,7 +25,6 @@ h2 { line-height: 1.2 }
 .game-link:hover { border-color: var(--accent) }
 .game-link h2 { font-size: clamp(1.1rem,3vw,1.45rem) }
 .game-link p { color: var(--muted); margin-top: 5px }
-.game-link .credit { font-size: .82rem; margin-top: 4px }
 .caption { padding: 15px 19px }
 .illustration { display: grid; place-items: center; padding: 10px; min-width: 0; background: var(--board) }
 .illustration .boxes { width: min(95%,175px); gap: 4px }
@@ -118,3 +117,100 @@ body { background: radial-gradient(ellipse at 30% 0,#30245e 0,transparent 55%),v
  .grid,.triangle .grid { grid-template-columns:1fr; grid-template-areas:"metrics" "board" "tray" "actions" "feedback" }
  .triangle .grid { grid-template-areas:"metrics" "board" "actions" "feedback" }
 }
+
+/* Shannon Switching is a separate view at games.html#shannon-switching. */
+@media(min-width:860px){.menu .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:571px) and (max-width:859px){.menu .gallery{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+.menu .game-link{grid-template-rows:1fr auto;transition:transform .18s,border-color .18s}
+@media(hover:hover){.menu .game-link:hover{transform:translateY(-3px)}}
+#switching{--mint:#53f1d2;--rose:#ff899f;--lav:#cec6ff;min-height:100svh;background:radial-gradient(ellipse at 50% -20%,#50308766,transparent 68%),#111227}
+#switching button,#switching a,#network{touch-action:manipulation}
+#switching .topbar .wrap{max-width:1000px}
+#switching button,#switching a{display:inline-flex;align-items:center;gap:8px;justify-content:center}
+#switching button{font-size:.94rem;transition:background .13s,box-shadow .13s}
+#switching button.secondary:hover:not(:disabled){border-color:#a39ad7;background:#35305c}
+#switching .icon{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#switching main{max-width:744px;margin:auto;padding:clamp(18px,3.5vh,38px) 14px 30px}
+#switching h1{font-size:clamp(1.72rem,6vw,3.6rem);text-align:center;letter-spacing:-.055em;font-weight:850;margin:0 0 clamp(16px,3vh,30px)}
+#switching .arena{background:#171934;border:1px solid #514880;box-shadow:0 14px 54px #04071c50,0 0 28px #ac8aff10;border-radius:22px;overflow:hidden}
+#switching .scoreline{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;background:#201f40;border-bottom:1px solid #484471}
+#switching .side{display:flex;align-items:center;gap:12px;border-radius:14px;padding:10px 16px;border:1px solid transparent;position:relative}
+#switching .short{--team:var(--mint);--tint:#19353f}
+#switching .cut{--team:var(--rose);--tint:#3a233e}
+#switching .side.active{border-color:var(--team);background:var(--tint)}
+#switching .side .icon{color:var(--team);width:32px;height:32px}
+#switching .side small{font-weight:650;font-size:.82rem;color:var(--muted);display:block;line-height:1.25}
+#switching .side b{display:block;font-size:1.17rem;color:var(--team);line-height:1.4}
+#switching .side output{font-size:1.65rem;font-weight:800;margin-left:auto;font-variant-numeric:tabular-nums}
+#switching .field{background:radial-gradient(ellipse at center,#29265666,transparent 75%),radial-gradient(#6b669444 1px,transparent 1px) center / 20px 20px,#13152e;padding:12px 8px 0}
+#switching .live{display:flex;justify-content:center;align-items:center;color:var(--team);min-height:32px;gap:9px;font-weight:750;text-align:center}
+#switching .live:before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+#network{display:block;width:100%;max-width:610px;max-height:clamp(290px,44svh,415px);margin:auto;user-select:none;-webkit-user-select:none;overflow:visible}
+#network .wire{stroke:#aaa4d8;stroke-width:3.6;stroke-linecap:round;fill:none}
+#network .secured .wire{stroke:var(--mint);stroke-width:7;filter:drop-shadow(0 0 5px #53f1d26b)}
+#network .removed .wire{stroke:var(--rose);stroke-dasharray:6 11;opacity:.55}
+#network .removed .mark{display:block;pointer-events:none}
+#network .mark{display:none}
+#network .route .wire{stroke-width:9;filter:drop-shadow(0 0 9px var(--mint))}
+#network .finished .secured:not(.route){opacity:.45}
+#network .pick{fill:none;stroke:transparent;stroke-width:32px;vector-effect:non-scaling-stroke}
+#network [role=button]{outline:none;cursor:pointer}
+#network .free:focus-visible .wire{stroke:white;stroke-width:7}
+@media(hover:hover){#network .free:hover .wire{stroke:white;stroke-width:6}}
+#network .dot{stroke:#c5baff;stroke-width:2.6;fill:#2d2a51}
+#network text{font:bold 21px system-ui;fill:#f3f2ff;text-anchor:middle;pointer-events:none}
+#network .terminal .dot{fill:var(--accent);stroke:#dcffae;filter:drop-shadow(0 0 9px #b9ff654a)}
+#network .terminal text{fill:#17250c;font-size:23px;font-weight:850}
+#network .ring{stroke:transparent;stroke-width:3;fill:transparent}
+#network .chosen .ring,#network .point:focus-visible .ring{stroke:white}
+#network .separated .dot{stroke:var(--rose);stroke-width:4}
+#switching .note{min-height:44px;padding:4px 8px 10px;text-align:center;font-size:.92rem;color:#c9c5e9}
+#switching .controls{display:flex;align-items:center;gap:10px;padding:13px;background:#1e2041;border-top:1px solid #484471;flex-wrap:wrap}
+#switching .controls .secondary{background:#27284d}
+#switching #boards{margin-right:auto}
+#switching .below{text-align:center;padding:12px 0 0;font-size:.86rem;color:var(--muted)}
+#switching dialog{border-radius:22px;border:1px solid #645990;background:#1e2041;color:var(--text);padding:22px;width:min(440px,93%);max-height:90svh}
+#switching dialog::backdrop{background:#08091ccf;backdrop-filter:blur(4px)}
+#switching dialog h2{font-size:1.45rem;letter-spacing:-.03em;margin-bottom:14px}
+#switching dialog ol{padding-left:22px;margin:0 0 18px}
+#switching dialog li+li{margin-top:10px}
+#switching li::marker{font-weight:750;color:var(--accent)}
+#switching dialog p{color:var(--muted);margin-bottom:16px}
+#switching .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+#switching .options button{border-radius:14px;flex-direction:column;padding:9px;background:#151832;gap:4px;line-height:1.25}
+#switching .options button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#switching .options svg{width:100%;height:70px}
+#switching .options small{font-weight:500;color:var(--muted)}
+#switching dialog footer{display:flex;gap:10px;justify-content:flex-end}
+@media(max-width:570px){
+ #switching main{padding-inline:9px}
+ #switching .side{gap:7px;padding:9px}
+ #switching .scoreline{gap:5px;padding:7px}
+ #switching .side .icon{width:23px;height:23px}
+ #switching .side b{font-size:1rem}
+ #switching .side output{font-size:1.3rem}
+ #switching .field{padding-inline:0}
+ #switching .controls{gap:6px;padding:10px 8px;justify-content:center}
+ #switching .controls button{font-size:.85rem;padding-inline:10px;gap:5px}
+ #switching .note{font-size:.86rem}
+ #switching .live{font-size:.95rem}
+ #network .wire{stroke-width:4.5}
+ #network text{font-size:24px}
+ #network .secured .wire{stroke-width:8}
+ #network .pick{stroke-width:27px}
+ #switching #undo span{display:none}
+ #switching #undo{width:44px}
+}
+@media(max-width:365px){#switching .side .icon,#switching #boards .icon{display:none}#switching .controls button{padding-inline:8px}}
+@media(min-width:571px) and (max-height:810px){
+ #switching main{padding-top:12px}
+ #switching h1{font-size:2.65rem;margin-bottom:14px}
+ #switching .side{padding-block:5px}
+ #switching .scoreline{padding:8px}
+ #switching .field{padding-top:6px}
+ #network{max-height:clamp(238px,calc(100svh - 392px),360px)}
+ #switching .note{min-height:34px;padding:0 8px 8px}
+ #switching .controls{padding-block:9px}
+}
+
+.game-link .credit { font-size: .82rem; margin-top: 4px }
