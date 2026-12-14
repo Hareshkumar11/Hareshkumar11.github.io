@@ -1,81 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Workshops | Hareshkumar Jadav</title>
-  <script src="theme.js?v=graph-20261215-autoplay"></script>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conferences | Hareshkumar Jadav</title>
+  <meta name="description" content="Conferences, research workshops and academic schools attended by Hareshkumar Jadav.">
+  <meta name="author" content="Hareshkumar Jadav">
+  <link rel="canonical" href="https://hareshkumar11.github.io/workshops.html">
+  <meta property="og:title" content="Conferences | Hareshkumar Jadav">
+  <meta property="og:description" content="Conferences, research workshops and academic schools attended by Hareshkumar Jadav.">
+  <meta property="og:url" content="https://hareshkumar11.github.io/workshops.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://hareshkumar11.github.io/assets/profile.jpg">
+  <link rel="icon" type="image/svg+xml" href="research/mark.svg">
+  <link rel="preload" as="font" type="font/ttf" crossorigin href="research/fonts/DMSans_400Regular.ttf">
+  <link rel="preload" as="font" type="font/ttf" crossorigin href="research/fonts/Fraunces_400Regular.ttf">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if(localStorage.getItem('academic-site-theme')==='dark') document.documentElement.dataset.theme='dark';
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="research/academic.css">
+  <script src="research/site.js" defer></script>
+  
 </head>
-<body>
-  <header class="masthead">
-    <div class="masthead__inner">
-      <div class="site-title"><a href="index.html">Hareshkumar Jadav</a></div>
-      <nav class="nav-links" aria-label="Main navigation">
+<body class="conferences">
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="network" aria-hidden="true"></canvas>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a href="index.html" class="brand" aria-label="Hareshkumar Jadav, home"><svg viewBox="0 0 68 50" fill="none" xmlns="http://www.w3.org/2000/svg" class="monogram" aria-hidden="true">
+  <path d="M6 8v33m0-17h26M32 8v33" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+  <path d="M32 8h24v22a11 11 0 0 1-19 8" stroke="var(--blue, #2752de)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M6 8 32 24 56 8 32 41" stroke="var(--blue, #2752de)" stroke-opacity=".55" stroke-width="1.4"/>
+  <g fill="var(--blue, #2752de)"><circle cx="56" cy="8" r="5"/><circle cx="32" cy="24" r="5.1"/><circle cx="6" cy="8" r="4.5"/><circle cx="32" cy="41" r="4.5"/></g>
+</svg></a>
+      <nav id="nav" aria-label="Main navigation">
         <a href="index.html">Home</a>
+        <a href="index.html#research">Research</a>
         <a href="publications.html">Publications</a>
-        <a href="achievements.html">Achievements & Awards</a>
-        <a href="workshops.html">Conferences</a>
-        <a href="games.html">Games</a>
+        <a href="achievements.html">Awards</a>
+        <a href="workshops.html" aria-current="page">Conferences</a>
+        <a href="games.html"><svg class="icon i-game" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6h10c2 0 3 1 3.5 3.5l1.4 7c.5 2.7-2.5 3.9-4.1 2.1L15 15.4H9l-2.8 3.2c-1.6 1.8-4.6.6-4.1-2.1l1.4-7Q4.1 6 7 6Z"/><path d="M6 10.7h4m-2-2v4M15.2 11.8h.1m2.1-2.3h.1"/></svg>Games</a>
       </nav>
+      <div class="utilities">
+        <button class="icon-button" id="theme" aria-label="Switch theme" title="Switch theme"><svg class="icon i-moon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.8A9.2 9.2 0 0 1 10.2 3.1 9.1 9.1 0 1 0 20.9 13.8Z"/></svg><svg class="icon i-sun" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+        <button class="icon-button" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><svg class="icon i-menu" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 19 19M5 19 19 5"/></svg></button>
+      </div>
     </div>
   </header>
-
-  <main class="layout">
-    <aside class="sidebar">
-  <img src="assets/profile.jpg" alt="Portrait of Hareshkumar Jadav" class="avatar">
-
-  <h1>Hareshkumar Jadav</h1>
-  <div class="role">PhD Student, Computer Science</div>
-  <div class="org">Indian Institute of Technology Indore</div>
-
-  <ul class="sidebar-links">
-    <li>
-          <strong>Research Areas:</strong>
-          Online Optimization, Algorithms, Algebraic Graph Theory
-        </li>
-
-        <li>
-          <a href="https://scholar.google.com/citations?user=v2OYI5IAAAAJ&hl=en" target="_blank" rel="noopener">
-            Google Scholar
-          </a>
-        </li>
-
-        <li>
-          <a href="https://www.linkedin.com/in/haresh-jadav-421952177/" target="_blank" rel="noopener">
-            LinkedIn
-          </a>
-        </li>
-
-        <li>
-          <strong>Email:</strong> hareshjadavcse@gmail.com, phd2301106001@iiti.ac.in
-        </li>
-
-    <li>
-      <a href="assets/CV.pdf" target="_blank" rel="noopener">Download CV</a>
-    </li>
-  </ul>
-</aside>
-
-    <section class="content">
-      <h2 class="page-title">Workshops & Conferences</h2>
-      <div class="contact-box">
-        <ul class="clean-list">
-        <li>Presented a poster at the 40th Annual Conference of the Ramanujan Mathematical Society, held at IIIT Delhi, December 18--20, 2025.</li>
-<li>Attended the 26th Conference of the International Linear Algebra Society, held in Kaohsiung, June 23--27, 2025.</li>
-<li>Attended the Summer School on Approximation Algorithms 2025, held at IISc Bangalore, May 21--25, 2025.</li>
-<li>Attended ACM India Summer School on Algorithmic Approaches to NP-Completeness, held at PSG College of Technology, Coimbatore, July 15--26, 2024.</li>
-<li>Attended Mathematical Foundation of Machine Learning and its Application to the Emerging Area of AI, held at IIT Indore, May 27--June 1, 2024.</li>
-<li>Attended Spectral Method in Algorithms, FSTTCS 2023 Workshop, held at IIIT Hyderabad, December 21--22, 2023.</li>
-<li>Attended Advance Instructional School on Algorithmic Graph Theory, held at IIT Indore, June 26--July 15, 2023.</li>
-<li>Attended Advance Instructional School on Combinatorics and Graph Theory, held at the University of Kashmir, May 1--13, 2023.</li>
-<li>Attended CREST School: Applied Combinatorics, Cryptography and Combinatorial Topology, held at TCG CREST, Kolkata, July 11--22, 2022.</li>
-<li>Attended the State Level Workshop on Problem Solving and Enrichment in Mathematics, December 24--27, 2019.</li>
-        </ul>
+  <main id="main">
+    <div class="banner"><canvas class="waves" aria-hidden="true"></canvas>
+      <div class="wrap"><h1>Conferences <em>&amp; workshops</em></h1>
+        <a class="byline" href="index.html">Hareshkumar Jadav <span>·</span> IIT Indore</a>
       </div>
+    </div>
+    <section class="wrap entries">
+      <article class="event">
+        <div class="date">18–20 Dec 2025</div>
+        <div><h2>40th Annual Conference of the Ramanujan Mathematical Society</h2><p>Poster presentation · IIIT Delhi</p></div>
+      </article>
+      <article class="event">
+        <div class="date">23–27 Jun 2025</div>
+        <div><h2>26th Conference of the International Linear Algebra Society</h2><p>Kaohsiung</p></div>
+      </article>
+      <article class="event">
+        <div class="date">21–25 May 2025</div>
+        <div><h2>Summer School on Approximation Algorithms</h2><p>IISc Bangalore</p></div>
+      </article>
+      <article class="event">
+        <div class="date">15–26 Jul 2024</div>
+        <div><h2>ACM India Summer School on Algorithmic Approaches to NP-Completeness</h2><p>PSG College of Technology, Coimbatore</p></div>
+      </article>
+      <article class="event">
+        <div class="date">27 May – 1 Jun 2024</div>
+        <div><h2>Mathematical Foundation of Machine Learning and its Application to the Emerging Area of AI</h2><p>IIT Indore</p></div>
+      </article>
+      <article class="event">
+        <div class="date">21 Dec 2023</div>
+        <div><h2>Spectral Method in Algorithms</h2><p>FSTTCS 2023 Workshop · IIIT Hyderabad</p></div>
+      </article>
+      <article class="event">
+        <div class="date">26 Jun – 15 Jul 2023</div>
+        <div><h2>Advance Instructional School on Algorithmic Graph Theory</h2><p>IIT Indore</p></div>
+      </article>
+      <article class="event">
+        <div class="date">1–13 May 2023</div>
+        <div><h2>Advance Instructional School on Combinatorics and Graph Theory</h2><p>University of Kashmir</p></div>
+      </article>
+      <article class="event">
+        <div class="date">11–22 Jul 2022</div>
+        <div><h2>CREST School on Applied Combinatorics, Cryptography and Combinatorial Topology</h2><p>TCG CREST, Kolkata</p></div>
+      </article>
+      <article class="event">
+        <div class="date">24–27 Dec 2019</div>
+        <div><h2>State Level Workshop on Problem Solving and Enrichment in Mathematics</h2><p>Workshop participant</p></div>
+      </article>
     </section>
   </main>
-
- 
+  <footer id="contact">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>Contact</h2>
+        <address>Department of Computer Science<br>Indian Institute of Technology Indore<br>Indore, Madhya Pradesh, India</address>
+      </div>
+      <div class="contacts">
+        <a href="mailto:hareshjadavcse@gmail.com"><svg class="icon i-mail" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.6"/><path d="m3.5 6.4 7.2 5.6q1.3 1 2.6 0l7.2-5.6"/></svg>hareshjadavcse@gmail.com</a>
+        <a href="mailto:phd2301106001@iiti.ac.in"><svg class="icon i-mail" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.6"/><path d="m3.5 6.4 7.2 5.6q1.3 1 2.6 0l7.2-5.6"/></svg>phd2301106001@iiti.ac.in</a>
+        <div><a href="https://scholar.google.com/citations?user=v2OYI5IAAAAJ&amp;hl=en">Google Scholar</a><a href="https://www.linkedin.com/in/haresh-jadav-421952177/">LinkedIn</a><a href="assets/CV.pdf">CV</a></div>
+      </div>
+    </div>
+    <div class="wrap colophon"><span>Hareshkumar Jadav</span><a href="#main">Back to top</a></div>
+  </footer>
+  <dialog id="cite-modal" aria-labelledby="cite-heading">
+    <div class="dialog-bar"><h2 id="cite-heading">Cite this paper</h2><button class="icon-button dismiss" aria-label="Close citation"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 19 19M5 19 19 5"/></svg></button></div>
+    <p id="reference"></p>
+    <div class="copy-line"><button id="copy" class="primary"><svg class="icon i-copy" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16h-.5Q3 16 3 14V5q0-2 2-2h9q2 0 2 2"/></svg>Copy citation</button><span id="copied" role="status"></span></div>
+  </dialog>
 </body>
 </html>

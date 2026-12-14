@@ -1,0 +1,6 @@
+<svg viewBox="0 0 68 50" fill="none" xmlns="http://www.w3.org/2000/svg" class="monogram" aria-hidden="true">
+  <path d="M6 8v33m0-17h26M32 8v33" stroke="#142d64" stroke-width="5" stroke-linecap="round"/>
+  <path d="M32 8h24v22a11 11 0 0 1-19 8" stroke="#335aff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M6 8 32 24 56 8 32 41" stroke="#335aff" stroke-opacity=".55" stroke-width="1.4"/>
+  <g fill="#335aff"><circle cx="56" cy="8" r="5"/><circle cx="32" cy="24" r="5.1"/><circle cx="6" cy="8" r="4.5"/><circle cx="32" cy="41" r="4.5"/></g>
+</svg>

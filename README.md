@@ -12,8 +12,9 @@ This repository contains the static website at <https://hareshkumar11.github.io/
 - `nine-box.html` and `nine-box.js` — 9 Box Puzzle
 - `triangle.html` and `triangle.js` — Avoid the Triangle
 - `games.css` — shared styles for the games
-- `style.css` — base academic site styling
-- `theme.js` and `academic-network.css` — graph background, responsive academic theme, and persistent light and dark theme controls
+- `research/academic.css`, `research/mark.svg`, and `research/fonts/` — academic layout, monogram, fonts and their licenses
+- `research/site.js` — navigation, theme, background animations, publication filters and citations
+- `research/experiments.js` — interactive research examples on the homepage
 - `assets/` — profile image and CV files
 
 ## Publish
