@@ -1,6 +1,6 @@
 # Hareshkumar Jadav — Academic Website
 
-This repository contains the static website at <https://hareshkumar11.github.io/>. It runs on GitHub Pages and needs no build step or backend. The two browser games use plain HTML, CSS, and JavaScript.
+This repository contains the static website at <https://hareshkumar11.github.io/>. It runs on GitHub Pages and needs no build step or backend. The three browser games use plain HTML, CSS, and JavaScript.
 
 ## Pages and games
 
@@ -8,11 +8,12 @@ This repository contains the static website at <https://hareshkumar11.github.io/
 - `publications.html` — publications
 - `achievements.html` — awards and achievements
 - `workshops.html` — conferences
-- `games.html` — game catalogue
+- `games.html` — game catalogue and Shannon Switching
 - `nine-box.html` and `nine-box.js` — 9 Box Puzzle
 - `triangle.html` and `triangle.js` — Avoid the Triangle
 - `games.css` — shared styles for the games
-- `style.css` and `theme.js` — site styling and persistent theme toggle
+- `style.css` — base academic site styling
+- `theme.js` and `academic-network.css` — graph background, responsive academic theme, and persistent theme and animation controls
 - `assets/` — profile image and CV files
 
 ## Publish
