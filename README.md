@@ -13,7 +13,7 @@ This repository contains the static website at <https://hareshkumar11.github.io/
 - `triangle.html` and `triangle.js` — Avoid the Triangle
 - `games.css` — shared styles for the games
 - `style.css` — base academic site styling
-- `theme.js` and `academic-network.css` — graph background, responsive academic theme, and persistent theme and animation controls
+- `theme.js` and `academic-network.css` — graph background, responsive academic theme, and persistent light and dark theme controls
 - `assets/` — profile image and CV files
 
 ## Publish

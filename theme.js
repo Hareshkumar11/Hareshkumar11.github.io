@@ -5,7 +5,6 @@
   if (!['', 'index', 'publications', 'achievements', 'workshops'].includes(filename)) return;
   const root = document.documentElement;
   const themeKey = 'academic-site-theme';
-  const motionKey = 'academic-network-motion';
   const get = key => { try { return localStorage.getItem(key); } catch { return null; } };
   const save = (key, value) => { try { localStorage.setItem(key, value); } catch { /* Private browsing. */ } };
   if (get(themeKey) === 'dark') root.dataset.theme = 'dark';
@@ -41,9 +40,8 @@
     brand?.insertAdjacentHTML('afterbegin','<svg class="site-mark" aria-hidden="true" viewBox="0 0 36 36"><path d="M5 11 21 4 31 18 16 31 5 11 20 16 21 4M20 16 16 31M20 16 31 18" stroke="currentColor" fill="none" stroke-width="1.6"/><g fill="currentColor"><circle cx="5" cy="11" r="3.5"/><circle cx="21" cy="4" r="3.4"/><circle cx="16" cy="31" r="3.6"/></g><g fill="var(--sea)"><circle cx="31" cy="18" r="3.5"/><circle cx="20" cy="16" r="4.4"/></g></svg>');
     const tools = make('div','tools');
     const theme = button('theme-toggle','Switch theme','<path class="moon" d="M20.5 14a8.8 8.8 0 0 1-10.6-10.6A8.8 8.8 0 1 0 20.5 14Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>');
-    const motion = button('motion','Pause background animation','');
     const menu = button('menu-button','Open navigation','');
-    tools.append(motion,theme,menu);
+    tools.append(theme,menu);
     bar.append(tools);
     nav.id='academic-nav';
     menu.setAttribute('aria-controls',nav.id);
@@ -105,14 +103,12 @@
     const canvas=make('canvas','network-bg');
     canvas.setAttribute('aria-hidden','true');
     const ctx=canvas.getContext('2d');
-    if(!ctx){motion.remove();figure.remove();return}
+    if(!ctx){figure.remove();return}
     document.body.prepend(canvas);
     const art=make('canvas','petersen');
     art.style.cssText='display:block;width:100%;height:100%;position:absolute;inset:0';
     figure.append(art);
     const pen=art.getContext('2d');
-    const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-    let paused = reduced.matches || get(motionKey)==='pause';
     let dark = root.dataset.theme==='dark';
     const pointer={x:0,y:0,visible:false,alpha:0,activeUntil:0};
     let W=0,H=0,dpr=1,radius=140,particles=[],frame=0,previous=0,time=0;
@@ -164,7 +160,7 @@
     // A ten-vertex, fifteen-edge Petersen graph. Its regular pentagon and
     // inner star move slowly while the incidence relation stays fixed.
     function drawFigure(colors){
-      if(!figureSize || !figureRect || (!paused && (figureRect.bottom<0 || figureRect.top>H)))return;
+      if(!figureSize || !figureRect || (figureRect.bottom<0 || figureRect.top>H))return;
       const s=figureSize, c=s/2;
       const local={x:pointer.x-figureRect.left,y:pointer.y-figureRect.top};
       const toMouse=Math.hypot(local.x-c,local.y-c);
@@ -245,26 +241,17 @@
       if(document.hidden)return;
       // Only redraw at full speed while someone is moving the pointer.
       const interval=now < pointer.activeUntil ? 1000/60 : 1000/30;
-      if(!paused&&!layoutDirty&&!resizePending&&previous&&now-previous<interval-1){schedule();return}
-      const dt=paused||!previous?0:Math.min(.065,(now-previous)/1000);
+      if(!layoutDirty&&!resizePending&&previous&&now-previous<interval-1){schedule();return}
+      const dt=!previous?0:Math.min(.065,(now-previous)/1000);
       previous=now; time+=dt;
       if(resizePending){resize();resizePending=false;layoutDirty=true}
       if(layoutDirty){measure();layoutDirty=false}
-      pointer.alpha=paused?0:clamp(pointer.alpha+(pointer.visible?7:-2.8)*dt,0,1);
+      pointer.alpha=clamp(pointer.alpha+(pointer.visible?7:-2.8)*dt,0,1);
       draw(dt);
-      if(!paused)schedule();
-    }
-    function setMotion(){
-      const text=paused?'Play background animation':'Pause background animation';
-      label(motion,text);
-      motion.innerHTML=icon(paused?'<path d="m7 4 12 8-12 8Z" fill="currentColor" stroke-width="1.3"/>':'<path d="M8 5v14m8-14v14" stroke-width="3"/>');
-      previous=0;pointer.visible=false;pointer.alpha=0;pointer.activeUntil=0;
       schedule();
     }
-    motion.onclick=()=>{paused=!paused;save(motionKey,paused?'pause':'play');setMotion()};
-    reduced.addEventListener('change',()=>{paused=reduced.matches||get(motionKey)==='pause';setMotion()});
     function point(e){
-      if(paused || !e.isPrimary)return;
+      if(!e.isPrimary)return;
       pointer.visible=!e.target.closest?.('.masthead');
       if(!pointer.visible)return;
       pointer.x=e.clientX;pointer.y=e.clientY;
@@ -288,14 +275,14 @@
     });
     window.addEventListener('pageshow',()=>{resizePending=true;schedule()});
     window.addEventListener('resize',()=>{resizePending=true;schedule()},passive);
-    window.addEventListener('scroll',()=>{layoutDirty=true;if(!paused)schedule()},passive);
+    window.addEventListener('scroll',()=>{layoutDirty=true;schedule()},passive);
     if('ResizeObserver' in window){
       const observer=new ResizeObserver(()=>{layoutDirty=true;resizePending=true;schedule()});
       observer.observe(figure);observer.observe(layout);observer.observe(canvas);
     }
     new MutationObserver(()=>{dark=root.dataset.theme==='dark';layoutDirty=true;schedule()})
       .observe(root,{attributes:true,attributeFilter:['data-theme']});
-    setMotion();
+    schedule();
   };
   // Preserve navigation and the original theme control if a deployment
   // contains the script without its companion stylesheet.
