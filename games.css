@@ -124,7 +124,6 @@
 .turn,.live,.objective .short,.objective .cut{color:var(--team)!important}
 .turn{display:inline-flex;align-items:center;gap:10px}
 .turn:before,.team span:before{content:'';display:block;width:23px;border-top:3px solid var(--team)}
-.turn.blue:before,.team.blue span:before{border-top-style:dashed}
 .score-pair{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:18px 0 23px}
 .team,.side{display:flex;justify-content:space-between;align-items:center;gap:4px;border-radius:12px;border:1px solid var(--rule);padding:13px clamp(11px,1.3vw,20px);background:var(--paper);color:var(--team);font-weight:700}
 .team strong,.side output{color:var(--ink);font-size:1.62rem;line-height:1.5}
@@ -140,21 +139,19 @@
 .graph,#circuit{display:block;height:auto;user-select:none;-webkit-user-select:none;touch-action:manipulation;overflow:visible}
 .graph{width:min(100%,clamp(326px,46svh,433px))}
 .board-panel>p{font-size:.96rem;padding:13px 16px;text-align:center;border-top:1px solid var(--rule);min-height:52px}
-:is(.graph,#circuit) text{font:700 20px var(--sans);text-anchor:middle;fill:var(--ink);pointer-events:none}
-:is(.graph,#circuit) .wire{stroke:var(--sketch-line);stroke-width:2.2;stroke-linecap:round;fill:none}
-:is(.graph,#circuit) .ring{fill:transparent;stroke:transparent;stroke-width:2.4}
-:is(.graph,#circuit) .dot{fill:var(--paper);stroke:var(--ink);stroke-width:2}
-:is(.graph,#circuit) [role=button]{outline:none;cursor:pointer}
-:is(.graph,#circuit) [role=button]:focus-visible .ring{stroke:var(--ink);stroke-dasharray:4 3}
+.graph text,#circuit text{font:700 20px var(--sans);text-anchor:middle;fill:var(--ink);pointer-events:none}
+.graph .wire,#circuit .wire{stroke:var(--sketch-line);stroke-width:2.2;stroke-linecap:round;fill:none}
+.graph .ring,#circuit .ring{fill:transparent;stroke:transparent;stroke-width:2.4}
+.graph .dot,#circuit .dot{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.graph [role=button],#circuit [role=button]{outline:none;cursor:pointer}
+.graph [role=button]:focus-visible .ring,#circuit [role=button]:focus-visible .ring{stroke:var(--ink);stroke-dasharray:4 3}
 .graph .edge .outline{stroke:transparent;stroke-width:9}
 .graph .edge.free.preview .wire{stroke:var(--team);stroke-width:4;opacity:.64}
 .graph .edge:is(.red,.blue) .outline{stroke:var(--soft)}
 .graph .edge:is(.red,.blue) .wire{stroke:var(--team);stroke-width:5}
-.graph .edge.blue .wire{stroke-dasharray:11 8}
 .graph .edge.losing .wire{stroke-width:7}
-.graph .edge.losing.blue .wire{stroke-dasharray:11 10}
 .graph .triangle-fill{fill:var(--team);fill-opacity:.17}
-.graph.done .edge:not(.losing){opacity:.32}
+.graph.done .edge.free{opacity:.32}
 .graph.done [role=button]{cursor:default}
 .graph .hit,#circuit .pick{stroke:transparent;fill:none;stroke-width:22px;vector-effect:non-scaling-stroke}
 .graph:not(.done) .free .hit{cursor:pointer}
