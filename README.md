@@ -1,32 +1,34 @@
-# Hareshkumar Jadav — Academic Website
+# Hareshkumar Jadav | Academic website
 
-This repository contains the static website at <https://hareshkumar11.github.io/>. It runs on GitHub Pages and needs no build step or backend. The three browser games use plain HTML, CSS, and JavaScript.
+Open `index.html` to explore the site locally. The pages use standard HTML, CSS and JavaScript. All fonts, game boards, the profile photo and the CV are included. No build step is needed.
 
-## Pages and games
+## GitHub Pages
 
-- `index.html` — homepage
-- `publications.html` — publications
-- `achievements.html` — awards and achievements
-- `workshops.html` — conferences
-- `games.html` — game catalogue and Shannon Switching
-- `nine-box.html` and `nine-box.js` — 9 Box Puzzle
-- `triangle.html` and `triangle.js` — Avoid the Triangle
-- `games.css` — shared styles for the games
-- `research/academic.css`, `research/mark.svg`, and `research/fonts/` — academic layout, monogram, fonts and their licenses
-- `research/site.js` — navigation, theme, background animations, publication filters and citations
-- `research/experiments.js` — interactive research examples on the homepage
-- `assets/` — profile image and CV files
+Extract the archive and copy its contents into the published folder of the existing repository. Keep `index.html`, `assets/` and `research/` at the same level. If GitHub Pages serves the root of the main branch, copy these files directly to that root. Keep any custom domain file and repository settings already in place.
 
-## Publish
+## Adding news
 
-The site is configured as a GitHub Pages personal site. To publish changes, commit them to the `main` branch. If Pages needs to be configured, open **Settings → Pages**, select **Deploy from a branch**, and choose `main` with the `/(root)` folder.
+Open `index.html` and find `<ul class="updates">`. Copy the first complete `<li> ... </li>` block and insert the copy above the other entries. Change the month in both places and replace the sentence. A news item can link directly to a paper using its ID, as in `publications.html#delayed`.
 
-## Preview locally
+## Updating the publications list
 
-Open `index.html` directly, or run a local static server from this directory:
+All papers are in `publications.html`. The three featured papers also appear in `index.html`. When a featured paper changes, update its article in both files. Keep the paper title as plain text inside `<h3>`. Put the DOI or official proceedings link and any separate arXiv link in the `actions` block. The year and subject filters read `data-venue` and `data-topics`.
 
-```bash
-python3 -m http.server 8000
-```
+The download button points to `assets/CV.pdf`. To refresh the CV, replace that file under the same name.
 
-Then open <http://localhost:8000/>.
+## Pages
+
+| File | Contents |
+| --- | --- |
+| `index.html` | Introduction, recent news, selected publications, education, experience and puzzle video |
+| `publications.html` | Searchable publications and manuscripts |
+| `achievements.html` | Awards and fellowships |
+| `workshops.html` | Conferences and workshops |
+| `games.html` | Catalogue with links to all three games |
+| `nine-box.html` | 9 Box Puzzle |
+| `triangle.html` | Avoid the Triangle |
+| `shannon-switching.html` | Shannon Switching with four boards |
+
+The original link `games.html#shannon-switching` also opens Shannon Switching. Game-specific code is in the matching JavaScript files, with shared controls in `play.js` and styling in `games.css`. All pages share `research/academic.css`, `research/site.js`, the monogram and locally hosted fonts.
+
+The theme and the puzzle’s fastest time without hints are saved locally when the browser permits it. Two-player games are played on one device.

@@ -2,34 +2,125 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="format-detection" content="telephone=no, email=no">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Avoid the Triangle · Neon Arcade</title>
-  <link rel="stylesheet" href="games.css">
-</head>
-<body class="triangle">
-<header class="topbar">
-  <div class="wrap"><a href="games.html">Games</a><button type="button" id="rules-button" class="secondary" aria-controls="rules" aria-expanded="false">Rules</button></div>
-</header>
-<main class="play wrap">
-  <div class="title"><h1>Avoid the Triangle</h1><p class="player-count">2 players</p></div>
-  <section id="rules" class="rules" aria-label="Game rules" hidden><ol>
-<li>Two players take turns. <strong>Red goes first.</strong></li>
-<li>On your turn, tap an uncoloured line, or tap its two endpoints.</li>
-<li>If you complete a triangle in your colour, you lose and the other player wins.</li>
-</ol></section>
-  <div class="grid">
-    <div class="metrics"><strong id="turn" class="turn red" role="status">Red’s turn</strong><span id="counter" class="count">0 / 15 edges</span><span>Red <b id="red-score">0</b> · Blue <b id="blue-score">0</b></span></div>
-    <div class="board graph-area"><svg viewBox="43 8 274 304" class="graph" aria-label="Six-vertex game board" role="group"><g id="triangle-fills"></g><line id="line-AB" class="edge" x1="180.00" y1="35.00" x2="288.25" y2="97.50"/><line id="line-AC" class="edge" x1="180.00" y1="35.00" x2="288.25" y2="222.50"/><line id="line-AD" class="edge" x1="180.00" y1="35.00" x2="180.00" y2="285.00"/><line id="line-AE" class="edge" x1="180.00" y1="35.00" x2="71.75" y2="222.50"/><line id="line-AF" class="edge" x1="180.00" y1="35.00" x2="71.75" y2="97.50"/><line id="line-BC" class="edge" x1="288.25" y1="97.50" x2="288.25" y2="222.50"/><line id="line-BD" class="edge" x1="288.25" y1="97.50" x2="180.00" y2="285.00"/><line id="line-BE" class="edge" x1="288.25" y1="97.50" x2="71.75" y2="222.50"/><line id="line-BF" class="edge" x1="288.25" y1="97.50" x2="71.75" y2="97.50"/><line id="line-CD" class="edge" x1="288.25" y1="222.50" x2="180.00" y2="285.00"/><line id="line-CE" class="edge" x1="288.25" y1="222.50" x2="71.75" y2="222.50"/><line id="line-CF" class="edge" x1="288.25" y1="222.50" x2="71.75" y2="97.50"/><line id="line-DE" class="edge" x1="180.00" y1="285.00" x2="71.75" y2="222.50"/><line id="line-DF" class="edge" x1="180.00" y1="285.00" x2="71.75" y2="97.50"/><line id="line-EF" class="edge" x1="71.75" y1="222.50" x2="71.75" y2="97.50"/><line class="hit" data-edge="AB" x1="180.00" y1="35.00" x2="288.25" y2="97.50"><title>Claim AB</title></line><line class="hit" data-edge="AC" x1="180.00" y1="35.00" x2="288.25" y2="222.50"><title>Claim AC</title></line><line class="hit" data-edge="AD" x1="180.00" y1="35.00" x2="180.00" y2="285.00"><title>Claim AD</title></line><line class="hit" data-edge="AE" x1="180.00" y1="35.00" x2="71.75" y2="222.50"><title>Claim AE</title></line><line class="hit" data-edge="AF" x1="180.00" y1="35.00" x2="71.75" y2="97.50"><title>Claim AF</title></line><line class="hit" data-edge="BC" x1="288.25" y1="97.50" x2="288.25" y2="222.50"><title>Claim BC</title></line><line class="hit" data-edge="BD" x1="288.25" y1="97.50" x2="180.00" y2="285.00"><title>Claim BD</title></line><line class="hit" data-edge="BE" x1="288.25" y1="97.50" x2="71.75" y2="222.50"><title>Claim BE</title></line><line class="hit" data-edge="BF" x1="288.25" y1="97.50" x2="71.75" y2="97.50"><title>Claim BF</title></line><line class="hit" data-edge="CD" x1="288.25" y1="222.50" x2="180.00" y2="285.00"><title>Claim CD</title></line><line class="hit" data-edge="CE" x1="288.25" y1="222.50" x2="71.75" y2="222.50"><title>Claim CE</title></line><line class="hit" data-edge="CF" x1="288.25" y1="222.50" x2="71.75" y2="97.50"><title>Claim CF</title></line><line class="hit" data-edge="DE" x1="180.00" y1="285.00" x2="71.75" y2="222.50"><title>Claim DE</title></line><line class="hit" data-edge="DF" x1="180.00" y1="285.00" x2="71.75" y2="97.50"><title>Claim DF</title></line><line class="hit" data-edge="EF" x1="71.75" y1="222.50" x2="71.75" y2="97.50"><title>Claim EF</title></line><g class="vertex" transform="translate(180.00 35.00)" role="button" tabindex="0" aria-label="Vertex A" data-node="A"><circle r="22" class="touch"/><circle r="14"/><text y="5">A</text></g><g class="vertex" transform="translate(288.25 97.50)" role="button" tabindex="0" aria-label="Vertex B" data-node="B"><circle r="22" class="touch"/><circle r="14"/><text y="5">B</text></g><g class="vertex" transform="translate(288.25 222.50)" role="button" tabindex="0" aria-label="Vertex C" data-node="C"><circle r="22" class="touch"/><circle r="14"/><text y="5">C</text></g><g class="vertex" transform="translate(180.00 285.00)" role="button" tabindex="0" aria-label="Vertex D" data-node="D"><circle r="22" class="touch"/><circle r="14"/><text y="5">D</text></g><g class="vertex" transform="translate(71.75 222.50)" role="button" tabindex="0" aria-label="Vertex E" data-node="E"><circle r="22" class="touch"/><circle r="14"/><text y="5">E</text></g><g class="vertex" transform="translate(71.75 97.50)" role="button" tabindex="0" aria-label="Vertex F" data-node="F"><circle r="22" class="touch"/><circle r="14"/><text y="5">F</text></g></svg></div>
-    
-    <div class="actions"><button class="secondary" id="reset">New round</button></div>
-    
-    <div class="results">
-      <div class="feedback" id="feedback" role="status"></div>
-      <p class="last-move" id="last">No edges claimed yet.</p>
-    </div>
-  </div>
-</main>
-<script src="triangle.js"></script>
-</body>
+  <title>Avoid the Triangle | Hareshkumar Jadav</title>
+  <meta name="description" content="A two-player graph game on six vertices. Claim lines without making a triangle in your own colour.">
+  <meta name="author" content="Hareshkumar Jadav">
+  <link rel="canonical" href="https://hareshkumar11.github.io/triangle.html">
+  <meta property="og:title" content="Avoid the Triangle | Hareshkumar Jadav">
+  <meta property="og:description" content="A two-player graph game on six vertices. Claim lines without making a triangle in your own colour.">
+  <meta property="og:url" content="https://hareshkumar11.github.io/triangle.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://hareshkumar11.github.io/assets/profile.jpg">
+  <link rel="icon" type="image/svg+xml" href="research/mark.svg">
+  <link rel="preload" as="font" type="font/ttf" crossorigin href="research/fonts/DMSans_400Regular.ttf">
+  <link rel="preload" as="font" type="font/ttf" crossorigin href="research/fonts/Fraunces_400Regular.ttf">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if(localStorage.getItem('academic-site-theme')==='dark') document.documentElement.dataset.theme='dark';
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="research/academic.css?v=20261218">
+  <link rel="stylesheet" href="games.css?v=20261218">
+  <script src="research/site.js?v=20261218" defer></script>
+  <script src="play.js" defer></script>
+  <script src="triangle.js?v=20261218" defer></script>
 
+</head>
+<body class="games triangle-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="network" aria-hidden="true"></canvas>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a href="index.html" class="brand" aria-label="Hareshkumar Jadav, home"><svg viewBox="0 0 68 50" fill="none" xmlns="http://www.w3.org/2000/svg" class="monogram" aria-hidden="true">
+  <path d="M6 8v33m0-17h26M32 8v33" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+  <path d="M32 8h24v22a11 11 0 0 1-19 8" stroke="var(--blue, #2752de)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M6 8 32 24 56 8 32 41" stroke="var(--blue, #2752de)" stroke-opacity=".55" stroke-width="1.4"/>
+  <g fill="var(--blue, #2752de)"><circle cx="56" cy="8" r="5"/><circle cx="32" cy="24" r="5.1"/><circle cx="6" cy="8" r="4.5"/><circle cx="32" cy="41" r="4.5"/></g>
+</svg></a>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="publications.html">Publications</a>
+        <a href="achievements.html">Awards</a>
+        <a href="workshops.html">Conferences</a>
+        <a href="games.html" aria-current="page"><svg class="icon i-game" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6h10c2 0 3 1 3.5 3.5l1.4 7c.5 2.7-2.5 3.9-4.1 2.1L15 15.4H9l-2.8 3.2c-1.6 1.8-4.6.6-4.1-2.1l1.4-7Q4.1 6 7 6Z"/><path d="M6 10.7h4m-2-2v4M15.2 11.8h.1m2.1-2.3h.1"/></svg>Games</a>
+      </nav>
+      <div class="utilities">
+        <button class="icon-button" id="theme" aria-label="Switch theme" title="Switch theme"><svg class="icon i-moon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.8A9.2 9.2 0 0 1 10.2 3.1 9.1 9.1 0 1 0 20.9 13.8Z"/></svg><svg class="icon i-sun" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+        <button class="icon-button" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><svg class="icon i-menu" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 19 19M5 19 19 5"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="banner game-head">
+      <canvas class="waves" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <div class="trail"><a href="games.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>All games</a><span class="players"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.6"/><path d="M2 20v-1a7 6 0 1 1 14 0v1M16 4a3.6 3.6 0 0 1 0 6.6m2.5 3a6 6 0 0 1 3.5 5.5V20"/></svg>2 players</span></div>
+        <h1>Avoid the Triangle</h1>
+        <button class="secondary" id="how" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.4 2.7c-1 .6-1.4 1-1.4 2.2m0 3h.01"/></svg>Rules</button>
+      </div>
+    </div>
+    <section class="wrap game-surface triangle-layout" aria-label="Two-player game">
+      <div class="board-panel">
+        <div class="board-bar">
+          <strong id="turn" class="turn red" role="status">Red’s turn</strong>
+          <span id="counter">0 / 15 edges</span>
+        </div>
+        <div class="graph-field dotted">
+          <svg viewBox="0 0 384 382" class="graph" id="graph" role="group" aria-label="Six vertices. Select two endpoints or one free line.">
+            <g id="triangle-fills"></g><g id="lines"></g><g id="vertices"></g>
+          </svg>
+        </div>
+        <p id="feedback" role="status">Select a free line or two endpoints.</p>
+      </div>
+      <div class="game-panel match-panel">
+        <div class="match-title"><h2>Score</h2><span id="round">Round 1</span></div>
+        <div class="score-pair">
+          <div class="team red active" id="team-red"><span>Red</span><strong id="red-score">0</strong></div>
+          <div class="team blue" id="team-blue"><span>Blue</span><strong id="blue-score">0</strong></div>
+        </div>
+        <p class="objective" id="goal">Take turns claiming a line. If you complete a triangle in your own colour, <strong>your opponent wins.</strong></p>
+        <div class="history">
+          <div class="history-label"><strong>Moves</strong><span id="last">No moves yet</span></div>
+          <ol id="log" aria-label="Move history"></ol>
+        </div>
+        <div class="match-buttons">
+          <button class="secondary" id="undo" disabled><svg aria-hidden="true" viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h11a6 6 0 1 1 0 12H9M9 3 3 9l6 6"/></svg><span>Undo</span></button>
+          <button id="reset" class="primary">New round <svg aria-hidden="true" viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <div class="under-buttons"><button class="secondary" id="new-match" disabled><svg aria-hidden="true" viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v6h6M4 10a8.25 8.25 0 1 1 1 7"/></svg><span>Reset scores</span></button></div>
+      </div>
+    </section>
+    <dialog id="guide" aria-labelledby="guide-title">
+      <div class="dialog-bar"><h2 id="guide-title">How to play</h2><button class="icon-button dismiss" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <ol class="steps">
+          <li>Two players share the board. Red starts the first round. The starting colour alternates each round.</li>
+          <li>Take turns claiming one free line. Select the line or its two endpoints. You can also type the two letters, A to F.</li>
+          <li>If you complete a triangle in your own colour, the other player wins. Only the six labelled points count as corners.</li>
+        </ol><p>Red lines are solid. Blue lines are dashed. Press Escape to cancel a selection.</p>
+      <div class="dialog-buttons"><button class="primary" data-close>Back to game</button></div>
+    </dialog>
+    <dialog id="reset-dialog" aria-labelledby="reset-dialog-title">
+      <div class="dialog-bar"><h2 id="reset-dialog-title">Start a new round?</h2><button class="icon-button dismiss" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <p>The current board will be cleared. Scores will stay the same.</p>
+      <div class="dialog-buttons"><button class="secondary" data-close>Cancel</button><button id="confirm-reset" class="primary">New round</button></div>
+    </dialog>
+  </main>
+  <footer id="contact">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>Contact</h2>
+        <address>Department of Computer Science<br>Indian Institute of Technology Indore<br>Indore, Madhya Pradesh, India</address>
+      </div>
+      <div class="contacts">
+        <span class="email"><svg class="icon i-mail" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.6"/><path d="m3.5 6.4 7.2 5.6q1.3 1 2.6 0l7.2-5.6"/></svg><span>hareshjadavcse@gmail.com</span></span>
+        <span class="email"><svg class="icon i-mail" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.6"/><path d="m3.5 6.4 7.2 5.6q1.3 1 2.6 0l7.2-5.6"/></svg><span>phd2301106001@iiti.ac.in</span></span>
+        <div><a href="https://scholar.google.com/citations?user=v2OYI5IAAAAJ&amp;hl=en">Google Scholar</a><a href="https://www.linkedin.com/in/haresh-jadav-421952177/">LinkedIn</a><a href="assets/CV.pdf">CV</a></div>
+      </div>
+    </div>
+    <div class="wrap colophon"><span>Hareshkumar Jadav</span><a href="#main">Back to top</a></div>
+  </footer>
+</body>
 </html>

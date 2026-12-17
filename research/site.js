@@ -1,4 +1,4 @@
-/* Shared behavior for the four academic pages. No dependencies or remote requests. */
+/* Shared behavior for academic pages and games. No dependencies or remote requests. */
 (() => {
   'use strict';
   const root = document.documentElement;
@@ -27,23 +27,8 @@
   nav.closest('header').addEventListener('focusout',event => {
     if(event.relatedTarget && !event.currentTarget.contains(event.relatedTarget))setMenu(false);
   });
-  const topics = $('#research');
-  if (topics) {
-    const homeLink = nav.querySelector('[aria-current]');
-    const researchLink = nav.querySelector('[href$="#research"]');
-    const updateSection = () => {
-      const box = topics.getBoundingClientRect();
-      const current = box.top < innerHeight*.3 && box.bottom > innerHeight*.3;
-      (current ? homeLink : researchLink).removeAttribute('aria-current');
-      (current ? researchLink : homeLink).setAttribute('aria-current', current ? 'location' : 'page');
-    };
-    const observer = new IntersectionObserver(updateSection, {rootMargin:'-29% 0px -69% 0px'});
-    observer.observe(topics);
-    if (location.hash === '#research') requestAnimationFrame(updateSection);
-  }
-
   for (const modal of document.querySelectorAll('dialog')) {
-    modal.querySelector('.dismiss').addEventListener('click',()=>modal.close());
+    modal.querySelector('.dismiss')?.addEventListener('click',()=>modal.close());
     modal.addEventListener('click',event=>{
       if (event.target !== modal) return;
       const box = modal.getBoundingClientRect();
@@ -74,33 +59,6 @@
     window.addEventListener('pageshow',filter);
     filter();
   }
-  const citation = $('#cite-modal'), reference = $('#reference'), copied = $('#copied');
-  for (const paper of papers) {
-    paper.querySelector('.cite').addEventListener('click',()=>{
-      const authors = paper.querySelector('.authors').textContent;
-      const title = paper.querySelector('h3').textContent;
-      const venue = paper.dataset.venue === 'Under review' ? 'Manuscript under review' : paper.dataset.venue;
-      const url = paper.querySelector('h3 a')?.href;
-      reference.textContent = authors + '. “' + title + '.” ' + venue + '.' + (url ? ' ' + url : '');
-      copied.textContent = '';
-      citation.showModal();
-    });
-  }
-  $('#copy').addEventListener('click',async()=>{
-    try {
-      await navigator.clipboard.writeText(reference.textContent);
-      copied.textContent='Citation copied.';
-    } catch (_) {
-      const range = document.createRange();
-      range.selectNodeContents(reference);
-      const selection = window.getSelection();
-      selection.removeAllRanges(); selection.addRange(range);
-      let success=false;
-      try {success=document.execCommand('copy')} catch (_) {}
-      copied.textContent=success ? 'Citation copied.' : 'Text selected. Use Copy on your device.';
-    }
-  });
-
   /* The proximity graph lives behind the entire page. A second, transparent
      canvas plots a family of curves through the introduction. Both share a
      single clock and passive pointer tracking. */
@@ -285,7 +243,7 @@
   schedule();
   const pointer = e=>{
     if(!e.isPrimary)return;
-    point.on=!e.target.closest?.('.mast,dialog');
+    point.on=!e.target.closest?.('.mast,dialog,.game-surface');
     if(!point.on)return;
     point.x=e.clientX;point.y=e.clientY;
     point.activeUntil=performance.now()+180;
@@ -302,7 +260,7 @@
   const resize=()=>{dirty=true;schedule()};
   window.addEventListener('pageshow',resize);
   window.addEventListener('resize',resize,passive);
-  window.addEventListener('scroll',()=>{scrolled=true;if(!paused)schedule()},passive);
+  window.addEventListener('scroll',()=>{scrolled=true;schedule()},passive);
   if('ResizeObserver' in window){
     const observer=new ResizeObserver(resize);
     observer.observe(wave);observer.observe(back);
