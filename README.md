@@ -14,7 +14,7 @@ Open `index.html` and find `<ul class="updates">`. Copy the first complete `<li>
 
 All papers are in `publications.html`. The three featured papers also appear in `index.html`. When a featured paper changes, update its article in both files. Keep the paper title as plain text inside `<h3>`. Put the DOI or official proceedings link and any separate arXiv link in the `actions` block. The year and subject filters read `data-venue` and `data-topics`.
 
-The download button points to `assets/CV.pdf`. To refresh the CV, replace that file under the same name.
+The My CV button and footer links open `assets/CV.pdf` in a new tab. To refresh the CV, replace it under the same name and update the `?v=` value in each link so visitors see the new version.
 
 ## Pages
 
