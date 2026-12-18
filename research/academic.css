@@ -360,10 +360,11 @@ dialog::backdrop{background:#07153270;backdrop-filter:blur(5px)}
 .actions a .icon{width:15px;height:15px}
 .publication:target,.event:target{background:var(--wash);box-shadow:0 0 0 10px var(--wash)}
 .news{padding-block:38px 40px}
+.service{margin-bottom:clamp(36px,5vw,65px)}
 .updates{list-style:none;padding:0;margin:18px 0 0;font-size:1.04rem}
 .updates li{position:relative;display:grid;grid-template-columns:140px 1fr;gap:24px;padding:8px 0;align-items:baseline}
-.updates time{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;font-size:.93rem;font-variant-numeric:tabular-nums}
-.updates time:before{content:"";width:8px;height:8px;border-radius:50%;border:2px solid var(--blue);background:var(--paper);box-sizing:border-box}
+.updates :is(time,.years){display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;font-size:.93rem;font-variant-numeric:tabular-nums}
+.updates :is(time,.years):before{content:"";width:8px;height:8px;border-radius:50%;border:2px solid var(--blue);background:var(--paper);box-sizing:border-box}
 .updates li:first-child time:before{background:var(--blue);box-shadow:0 0 0 5px var(--tint)}
 .updates li:not(:last-child):after{content:"";position:absolute;left:3.5px;top:calc(8px + .82em + 5px);bottom:calc(-.82em - 3px);border-left:1px solid var(--rule)}
 .updates a{font-weight:700}
@@ -373,7 +374,7 @@ dialog::backdrop{background:#07153270;backdrop-filter:blur(5px)}
 @media(max-width:760px){
  .updates{font-size:1rem;margin-top:11px}
  .updates li{display:block;padding:10px 0}
- .updates time{font-size:.87rem}
+ .updates :is(time,.years){font-size:.87rem}
  .updates p{padding-left:20px;margin-top:3px}
  .updates li:not(:last-child):after{top:27px;bottom:-15px}
  .news{padding-block:30px 26px}
